@@ -132,9 +132,6 @@ export default function PrivacyPolicyContent() {
             <div className="service-pill">
               <span className="dot"></span> Google Play Services
             </div>
-            <div className="service-pill">
-              <span className="dot"></span> Firebase Crashlytics
-            </div>
           </div>
 
           <div className="highlight-box">

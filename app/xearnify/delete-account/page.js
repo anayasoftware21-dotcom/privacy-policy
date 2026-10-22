@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import DeleteAccountForm from "./DeleteAccountForm";
 
 export const metadata = {
   title: "Delete Account & Data - XEarnify | Anaya Software",
@@ -45,7 +46,7 @@ export default function XEarnifyDeleteAccountPage() {
         <p className="hero-subtitle">
           In compliance with Google Play Store User Data policies, XEarnify provides
           users with complete control over their personal data, including the option
-          to request permanent account deletion.
+          to request permanent account and data deletion online.
         </p>
 
         <div className="meta-grid">
@@ -70,46 +71,41 @@ export default function XEarnifyDeleteAccountPage() {
 
       {/* Main Content */}
       <main className="policy-card">
+        {/* Section 1: Interactive Form */}
         <section className="policy-section">
           <h2 className="policy-heading">
-            <span className="heading-num">1</span> How to Request Account Deletion
+            <span className="heading-num">1</span> Submit Account Deletion Request
           </h2>
           <p className="policy-text">
-            If you wish to delete your XEarnify account and erase all associated data,
-            you can do so easily by submitting a request through either of the methods below:
+            Enter your registered Google Account email below to submit an automated request.
+            Your account and all associated personal data will be permanently wiped from our
+            servers within 7 business days.
           </p>
 
-          <div className="contact-box" style={{ marginTop: "18px" }}>
-            <h4>Option A: Send Email Request (Recommended)</h4>
-            <p>Send an email from the Google email address registered with your XEarnify account:</p>
-            <p style={{ marginTop: "6px" }}>
-              <strong>To:</strong>{" "}
-              <a href="mailto:support@anayasoftware.in?subject=Account%20Deletion%20Request%20-%20XEarnify" className="contact-email">
-                support@anayasoftware.in
-              </a>
-            </p>
-            <p style={{ marginTop: "4px" }}>
-              <strong>Subject:</strong> Account Deletion Request - XEarnify
-            </p>
-            <p style={{ marginTop: "4px" }}>
-              <strong>Body:</strong> Please include your registered Google Email and your User ID (visible in the app Profile screen).
-            </p>
-          </div>
+          {/* Interactive Form Component with Success Popup */}
+          <DeleteAccountForm />
 
-          <div className="contact-box" style={{ marginTop: "18px" }}>
-            <h4>Option B: In-App Support</h4>
-            <p>
-              Open XEarnify &gt; Profile Tab &gt; Contact Us, and send a message with the topic &quot;Account Deletion&quot;.
+          <div style={{ marginTop: "24px" }}>
+            <h3 style={{ fontSize: "0.95rem", color: "var(--text-main)", marginBottom: "6px" }}>
+              Alternative Method:
+            </h3>
+            <p className="policy-text" style={{ fontSize: "0.88rem" }}>
+              You may also send an email directly to{" "}
+              <a href="mailto:support@anayasoftware.in?subject=Account%20Deletion%20Request%20-%20XEarnify">
+                support@anayasoftware.in
+              </a>{" "}
+              from your registered email address with the subject line <em>&quot;Account Deletion Request - XEarnify&quot;</em>.
             </p>
           </div>
         </section>
 
+        {/* Section 2: Data Deleted */}
         <section className="policy-section">
           <h2 className="policy-heading">
             <span className="heading-num">2</span> What Data Will Be Deleted
           </h2>
           <p className="policy-text">
-            Upon processing your verified deletion request, the following information will be permanently purged from our systems:
+            Upon processing your deletion request, the following information will be permanently purged from our systems:
           </p>
           <ul className="policy-list">
             <li>Google Account profile data (name, email address, avatar photo).</li>
@@ -120,6 +116,7 @@ export default function XEarnifyDeleteAccountPage() {
           </ul>
         </section>
 
+        {/* Section 3: Important Notice */}
         <section className="policy-section">
           <h2 className="policy-heading">
             <span className="heading-num">3</span> Important Notes on Deletion
@@ -132,7 +129,7 @@ export default function XEarnifyDeleteAccountPage() {
               <strong>Uncompleted Redemptions:</strong> If you have pending payout redemptions, please allow them to complete or cancel them before requesting deletion.
             </li>
             <li>
-              <strong>Data Retention for Compliance:</strong> Anonymized transaction records may be retained temporarily where required to satisfy tax, legal, or financial auditing requirements.
+              <strong>Data Retention for Compliance:</strong> Anonymized transaction records may be retained temporarily where strictly required to satisfy tax, legal, or financial auditing requirements.
             </li>
           </ul>
         </section>

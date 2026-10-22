@@ -64,7 +64,7 @@ export default function XEarnifyDeleteAccountPage() {
           </div>
           <div className="meta-item">
             <span className="meta-label">Processing Time</span>
-            <span className="meta-value">Within 7 Business Days</span>
+            <span className="meta-value">Within 30 Days</span>
           </div>
         </div>
       </section>
@@ -77,9 +77,9 @@ export default function XEarnifyDeleteAccountPage() {
             <span className="heading-num">1</span> Submit Account Deletion Request
           </h2>
           <p className="policy-text">
-            Enter your registered Google Account email below to submit an automated request.
+            Enter your registered Google Account email below to submit your request.
             Your account and all associated personal data will be permanently wiped from our
-            servers within 7 business days.
+            servers within 30 days.
           </p>
 
           {/* Interactive Form Component with Success Popup */}

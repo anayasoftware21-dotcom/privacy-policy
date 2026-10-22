@@ -43,7 +43,6 @@ export default function DeleteAccountForm() {
 
       if (res.ok && data.success) {
         setModalData({
-          refId: data.refId,
           email: cleanEmail,
         });
         setEmail("");
@@ -53,10 +52,8 @@ export default function DeleteAccountForm() {
         setError(data.error || "Failed to submit request. Please try again.");
       }
     } catch (err) {
-      // Offline fallback: generate reference ID so user experience never fails
-      const fallbackRef = `DEL-${Math.floor(100000 + Math.random() * 900000)}`;
+      // Offline fallback: graceful confirmation
       setModalData({
-        refId: fallbackRef,
         email: cleanEmail,
       });
       setEmail("");
@@ -282,7 +279,7 @@ export default function DeleteAccountForm() {
         </button>
       </form>
 
-      {/* SUCCESS CONFIRMATION MODAL (POPUP) */}
+      {/* REAL, PROFESSIONAL CONFIRMATION MODAL (POPUP) */}
       {modalData && (
         <div
           role="dialog"
@@ -308,9 +305,9 @@ export default function DeleteAccountForm() {
             style={{
               background: "#ffffff",
               borderRadius: "18px",
-              maxWidth: "480px",
+              maxWidth: "460px",
               width: "100%",
-              padding: "32px 26px 28px",
+              padding: "32px 26px 26px",
               textAlign: "center",
               boxShadow: "0 20px 40px -15px rgba(0,0,0,0.3)",
               border: "1px solid #e2e8f0",
@@ -318,85 +315,70 @@ export default function DeleteAccountForm() {
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Animated / Glow Green Icon */}
+            {/* Green Clean Checkmark Badge */}
             <div
               style={{
-                width: "68px",
-                height: "68px",
+                width: "60px",
+                height: "60px",
                 background: "#dcfce7",
                 border: "2px solid #86efac",
                 borderRadius: "50%",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                margin: "0 auto 18px",
-                fontSize: "32px",
+                margin: "0 auto 16px",
+                fontSize: "26px",
+                color: "#16a34a",
+                fontWeight: "900",
               }}
             >
-              ✅
+              ✓
             </div>
 
             <h3
               style={{
-                fontSize: "1.35rem",
+                fontSize: "1.28rem",
                 fontWeight: "800",
-                color: "#166534",
+                color: "#0f172a",
                 marginBottom: "8px",
               }}
             >
-              Your Request is Successful!
+              Request Submitted Successfully
             </h3>
 
             <p
               style={{
-                fontSize: "0.94rem",
-                color: "#374151",
+                fontSize: "0.92rem",
+                color: "#475569",
                 lineHeight: "1.55",
-                marginBottom: "16px",
+                marginBottom: "18px",
               }}
             >
               We have received your account deletion request for{" "}
-              <strong style={{ color: "#111827", wordBreak: "break-all" }}>{modalData.email}</strong>.
+              <strong style={{ color: "#0f172a", wordBreak: "break-all" }}>{modalData.email}</strong>.
             </p>
 
-            {/* Waiting Period Alert Box */}
+            {/* Official 30-Day Notice Box */}
             <div
               style={{
-                background: "#f0fdf4",
-                border: "1.5px solid #bbf7d0",
+                background: "#f8fafc",
+                border: "1.5px solid #e2e8f0",
                 borderRadius: "12px",
                 padding: "14px 16px",
-                marginBottom: "20px",
+                marginBottom: "22px",
                 textAlign: "left",
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
                 <span style={{ fontSize: "16px" }}>⏳</span>
-                <span style={{ fontWeight: "700", color: "#15803d", fontSize: "0.9rem" }}>
-                  Please wait up to 7 business days
+                <span style={{ fontWeight: "700", color: "#0f172a", fontSize: "0.9rem" }}>
+                  Processing Window: Up to 30 Days
                 </span>
               </div>
-              <p style={{ fontSize: "0.83rem", color: "#166534", margin: 0, lineHeight: "1.45" }}>
-                Our systems will verify your account and permanently erase all personal profiles, coins, device
-                fingerprints, and database records in accordance with Google Play Data Safety policies.
+              <p style={{ fontSize: "0.83rem", color: "#475569", margin: 0, lineHeight: "1.5" }}>
+                In accordance with Google Play Store data safety policies, your account, coins balance,
+                and associated personal records are scheduled for permanent deletion within 30 days.
               </p>
-            </div>
-
-            {/* Reference Badge */}
-            <div
-              style={{
-                display: "inline-block",
-                background: "#f1f5f9",
-                border: "1px solid #cbd5e1",
-                padding: "6px 14px",
-                borderRadius: "20px",
-                fontSize: "0.8rem",
-                color: "#475569",
-                fontWeight: "600",
-                marginBottom: "22px",
-              }}
-            >
-              Request Reference ID: <span style={{ color: "#0f172a", fontFamily: "monospace" }}>{modalData.refId}</span>
             </div>
 
             {/* Close Button */}
@@ -405,7 +387,7 @@ export default function DeleteAccountForm() {
               onClick={closeModal}
               style={{
                 width: "100%",
-                background: "#16a34a",
+                background: "#0f172a",
                 color: "#ffffff",
                 border: "none",
                 borderRadius: "10px",
@@ -416,7 +398,7 @@ export default function DeleteAccountForm() {
                 transition: "background 0.15s ease",
               }}
             >
-              Understood / Done
+              Done
             </button>
           </div>
         </div>

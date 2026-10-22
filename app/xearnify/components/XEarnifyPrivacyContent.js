@@ -213,7 +213,7 @@ export default function XEarnifyPrivacyContent() {
             To request permanent deletion of your account and data, simply send an email from your
             registered Google account to <strong>support@anayasoftware.in</strong> with the subject
             line <em>&quot;Account Deletion Request - XEarnify&quot;</em>. All identifying data will
-            be securely deleted from our databases within 7 business days.
+            be securely deleted from our databases within 30 days.
           </p>
         </section>
 

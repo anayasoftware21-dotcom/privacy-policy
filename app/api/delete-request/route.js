@@ -28,7 +28,7 @@ export async function POST(request) {
       success: true,
       refId,
       email,
-      message: "Your deletion request has been submitted successfully. Please allow up to 7 business days.",
+      message: "Your deletion request has been submitted successfully. Please allow up to 30 days.",
       timestamp,
     });
   } catch (err) {

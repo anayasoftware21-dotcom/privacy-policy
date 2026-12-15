@@ -56,7 +56,7 @@ export default function UdtaChachaPrivacyContent() {
           </div>
           <div className="meta-item">
             <span className="meta-label">Last Updated</span>
-            <span className="meta-value">December 5, 2026</span>
+            <span className="meta-value">December 15, 2026</span>
           </div>
         </div>
       </section>
@@ -77,10 +77,8 @@ export default function UdtaChachaPrivacyContent() {
             <code>com.anayasoftware.udtachacha</code>).
           </p>
           <p className="policy-text">
-            By installing or playing Udta Chacha, you agree to the collection
-            and use of information in accordance with this policy. If you do not
-            agree with any part of this policy, please discontinue use of the
-            application.
+            You can play with optional gameplay analytics turned off. You can
+            change your choice from Privacy &amp; data on the home screen.
           </p>
         </section>
 
@@ -107,6 +105,40 @@ export default function UdtaChachaPrivacyContent() {
               uploaded to Anaya Software servers.
             </li>
             <li>
+              <strong>Gallery Photos &amp; Custom Hero (Local Storage Only):</strong>{" "}
+              In the optional <em>Fly as yourself</em> Photo Studio feature, any
+              photo you select from your gallery stays strictly in{" "}
+              <strong>local storage on your device</strong>. We do{" "}
+              <strong>not</strong> upload, transmit, share, or store your photos
+              or custom hero names on any Anaya Software server or cloud
+              storage. When you choose auto cutout, Google Play Services ML Kit
+              (downloaded on demand on first use) processes face detection and
+              background removal directly on your device.
+            </li>
+            <li>
+              <strong>Firebase Analytics (Optional — Better Gaming Experience):</strong>{" "}
+              We use Google Analytics for Firebase solely to improve your gaming
+              experience—understanding game difficulty, performance, feature
+              usage, and returning players. It starts turned <strong>Off</strong>{" "}
+              and only collects data if you choose <strong>Allow</strong> (you
+              can change it anytime from{" "}
+              <strong>Home &gt; Privacy &amp; data</strong>). When enabled, it
+              receives an app instance ID, device/app details, session activity,
+              play duration, scores, retries, world selections, virtual banana
+              rewards, mission completions, rewarded ad events, and Photo Studio
+              opens/saves. Your gallery photos, file paths, and custom hero
+              names are never sent to Firebase Analytics.
+            </li>
+            <li>
+              <strong>Firebase Crashlytics (Stability &amp; Bug Fixes):</strong>{" "}
+              We use Firebase Crashlytics solely to detect crashes, errors, and
+              stability issues so we can fix bugs and deliver a smoother gaming
+              experience. Crash reports include technical stack traces, app
+              state, and basic device/OS information sent over encrypted
+              HTTPS/TLS. Crashlytics operates independently of the optional
+              Analytics toggle.
+            </li>
+            <li>
               <strong>Device &amp; Technical Diagnostics:</strong> Integrated
               advertising and platform SDKs may automatically process
               non-personally identifiable technical data such as Advertising ID
@@ -123,11 +155,18 @@ export default function UdtaChachaPrivacyContent() {
             <span className="heading-num">3</span> Advertising &amp; Third-Party SDKs
           </h2>
           <p className="policy-text">
-            Udta Chacha is supported by advertising so we can offer the game free
-            to play. We integrate trusted third-party advertising services:
+            Udta Chacha is free to play and uses trusted third-party services
+            for ads, gameplay improvement, stability, on-device photo cutout,
+            and downloadable world artwork:
           </p>
 
           <div className="badge-row">
+            <div className="service-pill">
+              <span className="dot"></span> Firebase Analytics
+            </div>
+            <div className="service-pill">
+              <span className="dot"></span> Firebase Crashlytics
+            </div>
             <div className="service-pill">
               <span className="dot"></span> Google AdMob
             </div>
@@ -135,7 +174,10 @@ export default function UdtaChachaPrivacyContent() {
               <span className="dot"></span> Google UMP Consent SDK
             </div>
             <div className="service-pill">
-              <span className="dot"></span> Google Play Services
+              <span className="dot"></span> Google Play Services ML Kit
+            </div>
+            <div className="service-pill">
+              <span className="dot"></span> Cloudflare R2
             </div>
           </div>
 
@@ -148,6 +190,27 @@ export default function UdtaChachaPrivacyContent() {
               addresses, and ad interaction signals in encrypted form (HTTPS/TLS)
               to deliver contextual or personalized ads and prevent invalid
               traffic.
+            </p>
+          </div>
+
+          <div className="highlight-box" style={{ marginTop: "14px" }}>
+            <h4>Firebase Analytics &amp; Crashlytics (Google LLC)</h4>
+            <p>
+              Firebase Analytics (optional, off by default) and Crashlytics are
+              used strictly to improve gameplay balance, fix crashes, and make
+              Udta Chacha run smoothly on Android devices. They never receive
+              your gallery photos or custom hero names.
+            </p>
+          </div>
+
+          <div className="highlight-box" style={{ marginTop: "14px" }}>
+            <h4>On-Demand World Artwork (Cloudflare R2)</h4>
+            <p>
+              One default world is bundled offline. Additional HD world
+              backgrounds are downloaded on demand over HTTPS from{" "}
+              <code>worlds.anayasoftware.in</code> (hosted on Cloudflare R2) and
+              cached locally on your device so you can replay them offline. No
+              account data or gallery images are sent when downloading worlds.
             </p>
           </div>
 
@@ -218,10 +281,12 @@ export default function UdtaChachaPrivacyContent() {
             <span className="heading-num">6</span> Data Security &amp; Retention
           </h2>
           <p className="policy-text">
-            All third-party ad requests made by Google Mobile Ads SDK are
-            encrypted in transit via HTTPS/TLS. Game save data stored locally on
-            your device remains under your control and is automatically removed if
-            you clear app storage or uninstall Udta Chacha.
+            Network requests made by Firebase Analytics, Firebase Crashlytics,
+            Google Mobile Ads SDK, and Cloudflare R2 world downloads are
+            encrypted in transit via HTTPS/TLS. Your gallery photos, custom hero
+            images, cached world artwork, and game save data are stored strictly
+            in local storage on your device and are automatically deleted if you
+            clear app storage or uninstall Udta Chacha.
           </p>
         </section>
 
@@ -240,9 +305,15 @@ export default function UdtaChachaPrivacyContent() {
               of data processed by third-party SDKs.
             </li>
             <li>
-              <strong>Right to Delete:</strong> Delete all local game data at
-              any time by clearing app storage or uninstalling the game, and
-              reset/delete your Google Advertising ID in Android Settings.
+              <strong>Right to Opt Out of Analytics:</strong> You can turn
+              Firebase Analytics on or off at any time from{" "}
+              <strong>Home &gt; Privacy &amp; data</strong> inside the game.
+            </li>
+            <li>
+              <strong>Right to Delete:</strong> Delete all local game data,
+              cached worlds, and custom hero photos at any time by clearing app
+              storage or uninstalling the game, and reset/delete your Google
+              Advertising ID in Android Settings.
             </li>
             <li>
               <strong>Non-Discrimination:</strong> We never discriminate against

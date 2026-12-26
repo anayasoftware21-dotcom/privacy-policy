@@ -56,7 +56,7 @@ export default function UdtaChachaPrivacyContent() {
           </div>
           <div className="meta-item">
             <span className="meta-label">Last Updated</span>
-            <span className="meta-value">December 15, 2026</span>
+            <span className="meta-value">December 27, 2026</span>
           </div>
         </div>
       </section>
@@ -99,10 +99,11 @@ export default function UdtaChachaPrivacyContent() {
             </li>
             <li>
               <strong>Local Game Progress Data:</strong> Your high scores,
-              unlocked character suits, in-game virtual currency (Kela), music,
-              sound effects, and haptic vibration preferences are saved locally
-              on your device. This save data stays on your device and is not
-              uploaded to Anaya Software servers.
+              unlocked character suits and worlds, in-game virtual currency
+              (Kela/Bananas), music, sound effects, haptic vibration preferences,
+              and local Ad-Free unlock status are saved locally on your device.
+              This save data stays on your device and is not uploaded to Anaya
+              Software servers.
             </li>
             <li>
               <strong>Gallery Photos &amp; Custom Hero (Local Storage Only):</strong>{" "}
@@ -125,9 +126,22 @@ export default function UdtaChachaPrivacyContent() {
               <strong>Home &gt; Privacy &amp; data</strong>). When enabled, it
               receives an app instance ID, device/app details, session activity,
               play duration, scores, retries, world selections, virtual banana
-              rewards, mission completions, rewarded ad events, and Photo Studio
-              opens/saves. Your gallery photos, file paths, and custom hero
-              names are never sent to Firebase Analytics.
+              rewards, mission completions, rewarded/native ad interactions,
+              Remove Ads purchase/restore events (without payment details), and
+              Photo Studio opens/saves. Your gallery photos, file paths, and
+              custom hero names are never sent to Firebase Analytics.
+            </li>
+            <li>
+              <strong>In-App Purchases (Google Play Billing):</strong> Udta
+              Chacha offers an optional one-time &quot;Remove Ads&quot;
+              in-app purchase processed exclusively through{" "}
+              <strong>Google Play Billing</strong>. Google Play collects and
+              processes your payment method, billing details, and purchase
+              history under Google&apos;s own Privacy Policy. Anaya Software
+              never receives, accesses, or stores your credit/debit card, UPI,
+              or bank information. The app only reads your local Google Play
+              entitlement status and purchase token on-device to verify,
+              acknowledge, and restore your Ad-Free upgrade.
             </li>
             <li>
               <strong>Firebase Crashlytics (Stability &amp; Bug Fixes):</strong>{" "}
@@ -156,8 +170,8 @@ export default function UdtaChachaPrivacyContent() {
           </h2>
           <p className="policy-text">
             Udta Chacha is free to play and uses trusted third-party services
-            for ads, gameplay improvement, stability, on-device photo cutout,
-            and downloadable world artwork:
+            for ads, optional in-app purchase processing, gameplay improvement,
+            stability, on-device photo cutout, and downloadable world artwork:
           </p>
 
           <div className="badge-row">
@@ -174,6 +188,9 @@ export default function UdtaChachaPrivacyContent() {
               <span className="dot"></span> Google UMP Consent SDK
             </div>
             <div className="service-pill">
+              <span className="dot"></span> Google Play Billing
+            </div>
+            <div className="service-pill">
               <span className="dot"></span> Google Play Services ML Kit
             </div>
             <div className="service-pill">
@@ -184,12 +201,25 @@ export default function UdtaChachaPrivacyContent() {
           <div className="highlight-box">
             <h4>Google AdMob (Google LLC)</h4>
             <p>
-              We display banner, interstitial, and optional rewarded video ads
-              served by Google AdMob. AdMob may collect and process device
-              identifiers (such as the Google Advertising ID - GAID), IP
-              addresses, and ad interaction signals in encrypted form (HTTPS/TLS)
-              to deliver contextual or personalized ads and prevent invalid
-              traffic.
+              We display banner, interstitial, native, and optional rewarded
+              video ads (such as optional revive or bonus banana rewards) served
+              by Google AdMob. AdMob may collect and process device identifiers
+              (such as the Google Advertising ID - GAID), IP addresses, and ad
+              interaction signals in encrypted form (HTTPS/TLS) to deliver
+              contextual or personalized ads and prevent invalid traffic. If you
+              purchase the optional one-time &quot;Remove Ads&quot; upgrade, all
+              in-game ads are permanently disabled and AdMob requests stop.
+            </p>
+          </div>
+
+          <div className="highlight-box" style={{ marginTop: "14px" }}>
+            <h4>Google Play Billing (Google LLC)</h4>
+            <p>
+              The optional one-time &quot;Remove Ads&quot; upgrade is handled
+              entirely through Google Play&apos;s billing system. Purchase
+              verification, acknowledgment, and purchase restoration across
+              reinstalls use Google Play Billing directly on your device without
+              sharing payment credentials with Anaya Software.
             </p>
           </div>
 
@@ -242,7 +272,8 @@ export default function UdtaChachaPrivacyContent() {
               Where required by regional law (such as the EEA, UK, or
               Switzerland), Udta Chacha uses Google&apos;s User Messaging
               Platform (UMP) to request your consent preferences before loading
-              personalized ads.
+              personalized ads, and allows updating choices via{" "}
+              <strong>Settings &gt; Ad privacy choices</strong> when required.
             </li>
             <li>
               On any Android device, open{" "}
@@ -252,7 +283,8 @@ export default function UdtaChachaPrivacyContent() {
             </li>
             <li>
               Even if you opt out of personalized ads, non-personalized or
-              contextual ads may still be displayed.
+              contextual ads may still be displayed unless you unlock the
+              optional <strong>Remove Ads</strong> upgrade.
             </li>
           </ul>
         </section>
@@ -282,11 +314,14 @@ export default function UdtaChachaPrivacyContent() {
           </h2>
           <p className="policy-text">
             Network requests made by Firebase Analytics, Firebase Crashlytics,
-            Google Mobile Ads SDK, and Cloudflare R2 world downloads are
-            encrypted in transit via HTTPS/TLS. Your gallery photos, custom hero
-            images, cached world artwork, and game save data are stored strictly
-            in local storage on your device and are automatically deleted if you
-            clear app storage or uninstall Udta Chacha.
+            Google Mobile Ads SDK, Google Play Billing, and Cloudflare R2 world
+            downloads are encrypted in transit via HTTPS/TLS. Your gallery
+            photos, custom hero images, cached world artwork, and game save data
+            are stored strictly in local storage on your device and are
+            automatically deleted if you clear app storage or uninstall Udta
+            Chacha. If you bought &quot;Remove Ads&quot;, your purchase
+            entitlement remains associated with your Google Play account and can
+            be restored automatically or via <strong>Restore purchase</strong>.
           </p>
         </section>
 
